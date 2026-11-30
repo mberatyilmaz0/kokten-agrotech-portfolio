@@ -1,0 +1,140 @@
+/* global renk ve tema değişkenleri */
+:root {
+    --primary-red: #d90429;
+    --primary-red-light: #ef233c;
+    --secondary-dark: #2b2d42;
+    --background-light: #edf2f4;
+    --card-bg: #ffffff;
+    --border-light: #e0e0e0;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+}
+
+/* tüm sayfanın temel görünümü */
+body {
+    font-family: 'Poppins', sans-serif;          /* genel yazı tipi */
+    background-color: var(--background-light);  
+    color: var(--secondary-dark);                
+    display: flex;                               /* admin layout için flex yapı */
+    min-height: 100vh;                           /* sayfanın tam ekran kaplaması */
+    margin: 0;                                  /* tarayıcı varsayılan boşlukları kaldırılır */
+}
+
+/* admin panel ana kapsayıcısı */
+.admin-wrapper {
+    display: flex;       /* sidebar + içerik yan yana durur */
+    width: 100%;
+}
+
+/* sidebar dışındaki ana içerik alanı */
+.main-content {
+    flex-grow: 1;        /* sidebar’dan kalan alanı doldurur */
+    padding: 40px 60px; /* iç boşluklar */
+}
+
+/* sayfa üst başlık alanı */
+.header-section {
+    display: flex;                      /* başlık ve kullanıcı bilgisi yan yana */
+    justify-content: space-between;    /* sağ ve sola yaslar */
+    align-items: center;               /* dikey hizalama */
+    margin-bottom: 50px;               /* alt boşluk */
+    padding-bottom: 25px;              /* alt iç boşluk */
+    border-bottom: 1px solid var(--border-light); /* ayırıcı çizgi */
+}
+
+/* sayfa başlığı */
+.header-section h1 {
+    font-family: 'Montserrat', sans-serif; /* başlık için farklı font */
+    font-size: 2.2rem;                      /* başlık boyutu */
+    font-weight: 700;                       /* kalınlık */
+    margin: 0;                              /*dış başlık boyutu belirlenir.*/
+}
+
+/* form ve içeriklerin bulunduğu kart */
+.card {
+    background-color: var(--card-bg);     /* kart arka planı */
+    border-radius: 20px;                  /* yumuşak köşeler */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08); /* derinlik hissi */
+    padding: 35px 40px;                   /* kart iç boşluğu */
+}
+
+/* başarılı işlem bildirimi */
+.mesaj {
+    background-color: #e6ffed;      /* yeşil tonlu arka plan */
+    color: var(--success-color);    /* metin rengi */
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* hata bildirimi */
+.hata {
+    background-color: #ffe6e8;      /* kırmızı tonlu arka plan */
+    color: var(--danger-color);     /* metin rengi */
+    padding: 15px;    /**/
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* her bir form alanının kapsayıcısı */
+.form-group {
+    margin-bottom: 20px;    /* alanlar arası boşluk */
+    display: flex;
+    flex-direction: column; /* label üstte, input altta */
+}
+
+/* input başlıkları */
+.form-group label {
+    margin-bottom: 8px; /* label ile input arası boşluk */
+    font-weight: 600;
+}
+
+/* input ve textarea görünümü */
+.form-group input,
+.form-group textarea {
+    padding: 12px 15px;                    /* tıklanabilir alan */
+    border: 1px solid var(--border-light); /* çerçeve */
+    border-radius: 8px;                   /* köşe yumuşatma */
+    font-family: inherit;                 /* body fontunu kullanır */
+}
+
+/* iki kolonlu form yerleşimi */
+.form-grid {
+    display: grid;                         /* grid sistem */
+    grid-template-columns: 1fr 1fr;       /* iki eşit sütun */
+    gap: 30px;                             /* kolonlar arası boşluk */
+}
+
+/* ana işlem butonu */
+.btn-submit {
+    background: linear-gradient(
+        90deg,
+        var(--primary-red),
+        var(--primary-red-light)
+    );                                     /* renk geçişi */
+    color: white;
+    padding: 16px 35px;                   /* buton boyutu */
+    border: none;  
+    border-radius: 50px;                  /* yuvarlak buton */
+    font-weight: 700;
+    cursor: pointer; /* üzerine gelince imleci tıklanabilir el simgesine çevirir */
+    transition: 0.3s;                     /* hover animasyonu */
+}
+
+/* buton hover efekti */
+.btn-submit:hover {
+    transform: translateY(-2px);          /* yukarı doğru hafif hareket */
+    box-shadow: 0 10px 25px rgba(217, 4, 41, 0.4); /* gölge artırımı */
+}
+
+/* mevcut vitrin görseli önizlemesi */
+.current-image-thumb {
+    width: 150px;              /* sabit genişlik */
+    height: 100px;             /* sabit yükseklik */
+    object-fit: cover;         /* görsel bozulmadan kırpılır */
+    border-radius: 8px;                /* köşeleri yumuşatır */
+    margin-top: 10px;                 /* üstten boşluk bırakır */
+    border: 1px solid var(--border-light); /* ince çerçeve ekler */
+}

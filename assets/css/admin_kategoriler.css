@@ -1,0 +1,207 @@
+/* =========================================================
+   GLOBAL RENK DEĞİŞKENLERİ
+   ========================================================= */
+:root {
+    --primary: #d90429;       
+    --primary-dark: #b0021b;    
+    --secondary: #2b2d42;       
+    --bg-color: #f8f9fa;        
+    --card-bg: #ffffff;         
+    --text-color: #2b2d42;      
+    --border-color: #e9ecef;    
+}
+
+/* =========================================================
+   BODY TEMEL AYARLARI
+   ========================================================= */
+body {
+    font-family: 'Poppins', sans-serif;  /* Genel yazı tipi */
+    background-color: var(--bg-color);   
+    margin: 0;                            /* Tarayıcı varsayılan margin kaldırıldı */
+    color: var(--text-color);            
+}
+
+/* =========================================================
+   ANA YAPI (SIDEBAR + İÇERİK)
+   ========================================================= */
+.admin-wrapper {
+    display: flex;               /* Flexbox ile yan yana içerik ve sidebar */
+    min-height: 100vh;           /* Sayfa yüksekliği ekran boyu kadar */
+}
+
+.main-content {
+    flex: 1;                     /* Kalan alanı kaplar */
+    padding: 40px;               /* İç boşluk */
+    width: 100%;                 /* Genişliği %100 */
+}
+
+/* =========================================================
+   BAŞLIK ALANI
+   ========================================================= */
+.page-header {
+    display: flex;                     /* Flex ile başlık ve sayfa öğeleri yatayda */
+    justify-content: space-between;    /* Başlık ve diğer öğeler arası boşluk */
+    align-items: center;               /* Dikey ortalama */
+    margin-bottom: 35px;               /* Alt boşluk */
+}
+
+.page-title {
+    font-size: 1.8rem;                 /* Başlık boyutu */
+    font-weight: 700;                  /* Kalın yazı */
+    color: var(--secondary);         
+    display: flex;                     /* İkon ve metin yatayda */
+    align-items: center;               /* Dikey ortalama */
+    gap: 15px;                         /* İkon ve metin arası boşluk */
+}
+
+.count-badge {
+    background: #edf2f7;               
+    color: var(--secondary);           /* Badge yazı rengi */
+    font-size: 0.9rem;                 /* Küçük yazı */
+    padding: 5px 12px;                 /* İç boşluk */
+    border-radius: 20px;               /* Yuvarlak badge */
+    font-weight: 600;                  /* Kalın yazı */
+}
+
+/* =========================================================
+   KART YAPISI
+   ========================================================= */
+.card {
+    background: var(--card-bg);      
+    border-radius: 16px;              /* Yuvarlatılmış köşeler */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03); /* Hafif gölge */
+    border: 1px solid var(--border-color);   /* Kenarlık */
+    padding: 30px;                     /* İç boşluk */
+    margin-bottom: 30px;               /* Alt boşluk */
+}
+
+/* =========================================================
+   KATEGORİ EKLEME FORMU
+   ========================================================= */
+.add-category-wrapper {
+    display: flex;                     /* Flex ile input ve buton yan yana */
+    align-items: center;               /* Dikey ortalama */
+    gap: 20px;                         /* Aralarındaki boşluk */
+    background: #fff;              
+    padding: 20px;                     /* İç boşluk */
+    border-radius: 12px;               /* Köşeleri yuvarlat */
+    border: 1px solid #e2e8f0;        /* Kenarlık */
+}
+
+.input-group {
+    flex: 1;                           /* Input alanı kalan alanı kaplar */
+    position: relative;                /* Icon için konumlandırma */
+}
+
+.input-icon {
+    position: absolute;                /* Icon pozisyonu input içinde */
+    left: 15px;                        /* Sol boşluk */
+    top: 50%;                          /* Dikey ortalama */
+    transform: translateY(-50%);       /* Tam dikey ortalama */
+    color: #a0aec0;                   
+}
+
+.modern-input {
+    width: 100%;                        /* Genişlik tam */
+    padding: 15px 15px 15px 45px;       /* Icon için sol padding */
+    border: 2px solid #e2e8f0;          /* Kenarlık */
+    border-radius: 10px;                 /* Yuvarlatılmış köşeler */
+    font-size: 1rem; 
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;          /* Hover ve focus geçişi */
+    outline: none;                       /* Focus outline kapalı */
+    box-sizing: border-box;
+}
+
+.modern-input:focus {
+    border-color: var(--primary);       
+    box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.1); /* Hafif gölge */
+}
+
+.btn-add {
+    background-color: var(--primary);   
+    color: white; 
+    border: none; 
+    padding: 15px 35px; 
+    border-radius: 10px; 
+    font-weight: 600; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    white-space: nowrap;               /* Text taşmasını engeller */
+}
+
+.btn-add:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);          /* Hafif yukarı hareket */
+    box-shadow: 0 4px 12px rgba(217, 4, 41, 0.3); /* Hover gölge */
+}
+
+/* =========================================================
+   KATEGORİ LİSTE TASARIMI
+   ========================================================= */
+.category-list {
+    list-style: none;      /* Liste işareti yok */
+    padding: 0; 
+    margin: 0;
+}
+
+.category-item {
+    display: flex;                     /* Flex ile isim ve buton yatayda */
+    justify-content: space-between;    /* Aralarında boşluk */
+    align-items: center;               /* Dikey ortalama */
+    padding: 20px 25px;                /* İç boşluk */
+    border-bottom: 1px solid var(--border-color); /* Alt çizgi */
+    transition: background 0.2s;       /* Hover geçişi */
+}
+
+.category-item:last-child {
+    border-bottom: none;               /* Son elemanda alt çizgi yok */
+}
+
+.category-item:hover {
+    background-color: #fafbfc;         
+}
+
+.cat-name {
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    color: var(--secondary);
+    padding-left: 5px;                 /* Icon gittiğinde sola yapışmaması için */
+}
+
+.btn-delete {
+    background: #fff5f5; 
+    color: #c53030; 
+    border: none; 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 8px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+    text-decoration: none; 
+}
+
+.btn-delete:hover {
+    background: #c53030; 
+    color: white; 
+}
+
+/* =========================================================
+   MOBİL UYUMLULUK
+   ========================================================= */
+@media (max-width: 768px) {
+    .add-category-wrapper {
+        flex-direction: column;  /* Küçük ekranlarda alt alta diz */
+    }
+    .btn-add {
+        width: 100%;             /* Buton tam genişlik */
+        justify-content: center; /* Yazıyı ortala */
+    }
+}

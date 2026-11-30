@@ -1,0 +1,14 @@
+# Gizli ayarlar
+includes/config.local.php
+.env
+
+# Kullanıcı yüklemeleri ve loglar
+uploads/*
+!uploads/.gitkeep
+admin/logs/*
+!admin/logs/.gitkeep
+!admin/logs/.htaccess
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db

@@ -1,0 +1,337 @@
+/* assets/css/admin_anasayfa.css */
+
+/* Tema genelinde kullanılacak renk ve değişkenler */
+:root {
+    --primary: #d90429;           /* Ana vurgu rengi (kırmızı) */
+    --primary-hover: #b0021b;     /* Ana rengin hover hali */
+    --secondary: #2b2d42;         /* İkincil koyu renk */
+    --bg-color: #f3f4f6;          /* Sayfa arka plan rengi */
+    --card-bg: #ffffff;           /* Kartların arka planı */
+    --border-color: #e5e7eb;      /* Genel border rengi */
+    --text-color: #374151;        /* Varsayılan metin rengi */
+    --input-bg: #f9fafb;          /* Input arka planı */
+    --edit-color: #3b82f6;        /* Düzenleme (edit) modu rengi */
+}
+
+/* Sayfa genel body ayarları */
+body {
+    font-family: 'Poppins', sans-serif; /* Genel font */
+    background-color: var(--bg-color);  /* Arka plan rengi */
+    margin: 0;
+    color: var(--text-color);            /* Metin rengi */
+}
+
+/* Admin panel ana kapsayıcı */
+.admin-wrapper {
+    display: flex;          /* Yan yana yerleşim (sidebar + içerik) */
+    min-height: 100vh;      /* Tam ekran yüksekliği */
+}
+
+/* Ana içerik alanı */
+.main-content {
+    flex: 1;                /* Kalan alanı kapla */
+    padding: 50px;          /* İç boşluk */
+    width: 100%;
+    box-sizing: border-box; /* Padding taşma yapmasın */
+}
+
+/* Sayfa üst başlık alanı */
+.page-header {
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Ana başlık */
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: -0.5px;
+}
+
+/* Alt açıklama */
+.page-subtitle {
+    color: #9ca3af;
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+/* Kart yapısı (formlar ve listeler için) */
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;                       /* Yuvarlak köşeler */
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);  /* Hafif gölge */
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* Düzenleme modunda kartın vurgulanması */
+.card.edit-mode {
+    border: 2px solid var(--edit-color);       /* Mavi çerçeve */
+    box-shadow: 0 10px 40px rgba(59, 130, 246, 0.1);
+}
+
+/* Kart başlığı */
+.card-header-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f3f4f6; /* Başlık alt çizgisi */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Form etiketleri */
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: var(--secondary);
+    font-size: 0.95rem;
+}
+
+/* Input, textarea genel stili */
+.form-control {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    transition: all 0.3s ease; /* Focus animasyonu */
+    box-sizing: border-box;
+}
+
+/* Input focus durumu */
+.form-control:focus {
+    background-color: #fff;
+    border-color: var(--primary); /* Aktif input vurgusu */
+    outline: none;
+}
+
+/* Textarea özel ayar */
+textarea.form-control {
+    line-height: 1.6;
+    resize: vertical; /* Sadece dikey büyütülebilir */
+}
+
+/* 2 sütunlu grid düzeni */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* 3 sütunlu grid düzeni */
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* alanı eşit genişlikte 3 kolona böler */
+    gap: 30px;
+}
+
+/* Sol dar – sağ geniş düzen */
+.grid-split {
+    display: grid; /* grid düzenini aktif eder */
+    grid-template-columns: 350px 1fr; /* sol kolon sabit 350px, sağ kolon kalan alanı kaplar */
+    gap: 40px;
+}
+
+/* Genel submit butonu */
+.btn-submit {
+    background: var(--secondary);
+    color: white;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;           /* Tıklanabilir el imleci */
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s;
+    display: inline-flex; /* elemanı satır içi flex yapar, içerikleri esnek hizalamayı sağlar */
+    align-items: center;
+    gap: 10px;
+}
+
+/* Submit hover efekti */
+.btn-submit:hover {
+    background: #1a1c2e;
+    transform: translateY(-2px); /* Hafif yukarı kalkma */
+}
+
+/* Ana (kırmızı) buton */
+.btn-primary {
+    background: var(--primary);
+    width: 100%;
+    justify-content: center;
+}
+
+/* Güncelleme modu butonu (mavi) */
+.btn-update {
+    background: var(--edit-color);
+    width: 100%;
+    justify-content: center; /* içerikleri yatay ortalar */
+}
+.btn-update:hover {
+    background: #2563eb;
+}
+
+/* İptal butonu */
+.btn-cancel {
+    background: #94a3b8;
+    color: white;
+    text-decoration: none;
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+.btn-cancel:hover {
+    background: #64748b;
+}
+
+/* Görsel yükleme alanı */
+.img-upload-area {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1; /* Kesik çizgili alan */
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    transition: 0.3s;
+}
+.img-upload-area:hover {
+    border-color: var(--primary);
+    background: #fff5f5;
+}
+
+/* Yüklenen görsel önizleme */
+.preview-img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover; /* görseli alanı dolduracak şekilde kırpar, oranı bozulmaz */
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* Özel tablo tasarımı */
+.custom-table {
+    width: 100%;
+    border-collapse: separate; /* Tablo hücrelerinin kenarlıklarını ayırır */
+    border-spacing: 0 15px; /* Satırlar arası boşluk */
+}
+
+/* Tablo başlıkları */
+.custom-table th {
+    text-align: left;
+    padding: 0 20px 10px 20px;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px; /* Harfler arasındaki boşluğu artırır */
+}
+
+/* Tablo satırları */
+.custom-table tbody tr {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    transition: transform 0.2s; /* Dönüşüm efektinin 0.2 saniyede yumuşak gerçekleşmesini sağlar */
+}
+.custom-table tbody tr:hover {
+    transform: translateY(-3px); /* Öğeyi yukarı doğru 3px kaydırarak hover efekti verir */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Tablo hücreleri */
+.custom-table td {
+    padding: 20px;
+    vertical-align: middle; /* İçeriği dikeyde ortalar */
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color); 
+}
+
+/* Tablo sol köşe yuvarlama */
+.custom-table td:first-child {
+    border-left: 1px solid var(--border-color);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+/* Tablo sağ köşe yuvarlama */
+.custom-table td:last-child {
+    border-right: 1px solid var(--border-color);
+    border-top-right-radius: 12px;    /* Sağ üst köşeyi yuvarlatır */
+    border-bottom-right-radius: 12px; /* Sağ alt köşeyi yuvarlatır */
+    text-align: right;
+}
+
+/* Küçük görsel kutusu */
+.thumb-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #eee;
+}
+.thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* İkon butonlar (edit / delete) */
+.btn-icon {
+    width: 40px;
+    height: 40px;
+   border-radius: 10px; /* Köşeleri yuvarlatır. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
+    margin-left: 5px;
+    text-decoration: none;
+}
+
+/* Silme butonu */
+.btn-delete {
+    background: #fee2e2;
+    color: #dc2626;
+}
+.btn-delete:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* Düzenleme butonu */
+.btn-edit {
+    background: #dbeafe;
+    color: #2563eb;
+}
+.btn-edit:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Responsive ayarlar */
+@media (max-width: 1024px) {
+   .grid-split, /* Yan yana bölünmüş özel grid yapısı */
+.grid-3,     /* 3 kolonlu grid düzeni */
+.grid-2 {    /* 2 kolonlu grid düzeni */
+    grid-template-columns: 1fr; /* Küçük ekranlarda tüm gridleri tek kolona düşürür */
+}
+
+
+    .main-content {
+        padding: 20px; /* Mobilde daha az boşluk */
+    }
+}

@@ -1,0 +1,194 @@
+/* Sayfa Düzeni ve Stil Ayarları */
+.account-wrapper { 
+    padding: 60px 0; /* Üstten ve alttan 60px boşluk bırakır */
+    background-color: #f8f9fa; 
+    min-height: 80vh; /* Sayfa yüksekliğinin en az %80'ini kaplar */
+}
+
+.account-grid { 
+    display: grid; /* Izgara (Grid) düzenini aktif eder */
+    grid-template-columns: 280px 1fr; /* Sol sütun 280px, sağ sütun kalan alanı (1fr) kaplar */
+    gap: 30px; /* Sütunlar arasına 30px boşluk bırakır */
+    align-items: start; /* İçerikleri dikeyde en üstten hizalar */
+}
+
+/* SOL MENÜ (SIDEBAR) */
+.account-sidebar { 
+    background: white; 
+    border-radius: 15px; /* Köşeleri 15px yuvarlatır */
+    overflow: hidden; /* Dışarı taşan içerikleri gizler */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); /* Hafif bir gölge efekti ekler */
+    border: 1px solid #f1f1f1; /* İnce gri bir kenarlık ekler */
+}
+
+.user-profile-header { 
+    background: #2b2d42; 
+    padding: 30px 20px; /* İçeriden 30px dikey, 20px yatay boşluk verir */
+    text-align: center; /* İçindeki metinleri ortalar */
+    color: white; 
+}
+
+.user-avatar { 
+    width: 80px; height: 80px; /* Genişlik ve yüksekliği 80px yapar (Kare) */
+    background: #d90429; 
+    color: white; 
+    font-size: 32px; /* Yazı boyutunu 32px yapar */
+    font-weight: bold; /* Yazıyı kalınlaştırır */
+    border-radius: 50%; /* Tam yuvarlak (daire) şekli verir */
+    display: flex; /* Esnek kutu modelini açar */
+    align-items: center; /* İçeriği dikeyde ortalar */
+    justify-content: center; /* İçeriği yatayda ortalar */
+    margin: 0 auto 15px auto; /* Üstten 0, alttan 15px boşluk, yanlardan ortalar */
+    border: 4px solid rgba(255,255,255,0.2); /* Etrafına yarı saydam beyaz bir çerçeve ekler */
+}
+
+.user-name { 
+    font-size: 1.2rem; /* İsim yazı boyutunu ayarlar */
+    font-weight: 600; /* Yazıyı yarı kalın yapar */
+    margin-bottom: 5px; /* Altına 5px boşluk bırakır */
+}
+
+.user-email { 
+    font-size: 0.85rem; /* E-posta yazı boyutunu küçültür */
+    opacity: 0.8; /* Yazıyı hafif şeffaf yapar */
+}
+
+.sidebar-menu { 
+    list-style: none; /* Liste işaretlerini (noktaları) kaldırır */
+    padding: 0; /* Varsayılan iç boşluğu sıfırlar */
+    margin: 0; /* Varsayılan dış boşluğu sıfırlar */
+}
+
+.sidebar-menu li a { 
+    display: flex; /* Link içeriğini esnek kutu yapar */
+    align-items: center; /* İkon ve yazıyı dikeyde ortalar */
+    gap: 12px; /* İkon ile yazı arasına 12px boşluk koyar */
+    padding: 15px 25px; /* İçeriden boşluk verir (dolgulu görünüm) */
+    color: #495057; 
+    text-decoration: none; /* Alt çizgiyi kaldırır */
+    border-bottom: 1px solid #f8f9fa; /* Altına ince bir çizgi çeker */
+    transition: 0.3s; /* Değişimlerin 0.3 saniyede yumuşak olmasını sağlar */
+    font-weight: 500; /* Yazı kalınlığını orta seviye yapar */
+}
+
+.sidebar-menu li a:hover { 
+    background: #f8f9fa; /* Üzerine gelince arka planı grileştirir */
+    color: #d90429; 
+    padding-left: 30px; /* Yazıyı sağa doğru kaydırır (Animasyon efekti) */
+}
+
+.sidebar-menu li a.active { 
+    background: #fff0f3; 
+    color: #d90429; 
+    border-left: 4px solid #d90429; /* Sol tarafa kırmızı bir çubuk ekler */
+}
+
+.sidebar-menu li:last-child a { 
+    border-bottom: none; /* Son elemanın alt çizgisini kaldırır */
+}
+
+/* SAĞ TARAF (GÜNCELLEME FORMU) */
+.profile-card { 
+    background: white; 
+    padding: 40px; /* İçeriden 40px boşluk verir */
+    border-radius: 15px; /* Köşeleri yuvarlatır */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); /* Hafif gölge ekler */
+    border: 1px solid #f1f1f1; /* İnce kenarlık ekler */
+}
+
+.section-title { 
+    font-size: 1.5rem; /* Başlık boyutunu ayarlar */
+    font-weight: 700; /* Yazıyı kalın yapar */
+    color: #2b2d42; 
+    margin-bottom: 25px; /* Altına 25px boşluk bırakır */
+    padding-bottom: 15px; /* Alt iç boşluk verir */
+    border-bottom: 1px solid #eee; /* Altına ayırıcı çizgi çeker */
+}
+
+.form-grid { 
+    display: grid; /* Form elemanlarını ızgara düzenine sokar */
+    grid-template-columns: 1fr 1fr; /* Yan yana iki eşit sütun oluşturur */
+    gap: 20px; /* Elemanlar arasına 20px boşluk koyar */
+}
+
+.form-group { 
+    margin-bottom: 20px; /* Her form grubunun altına boşluk bırakır */
+}
+
+.form-group label { 
+    display: block; /* Etiketi blok eleman yapar (alt alta dizilir) */
+    margin-bottom: 8px; /* Input ile etiket arasına boşluk koyar */
+    font-weight: 600; /* Etiket yazısını kalınlaştırır */
+    color: #495057; 
+    font-size: 0.9rem; /* Yazı boyutunu ayarlar */
+}
+
+.form-control { 
+    width: 100%; /* Genişliği kapsayıcıya yayar */
+    padding: 12px 15px; /* İç boşlukları ayarlar */
+    border: 1px solid #dee2e6; /* Kenarlık rengini gri yapar */
+    border-radius: 8px; /* Köşeleri yuvarlatır */
+    font-family: inherit; /* Yazı tipini ebeveyn elementten alır */
+    transition: 0.3s; /* Efekt geçiş süresini ayarlar */
+    box-sizing: border-box; /* Padding'in genişliği etkilemesini engeller */
+    color: #495057; 
+}
+
+.form-control:focus { 
+    border-color: #d90429; 
+    outline: none; /* Varsayılan tarayıcı çerçevesini kaldırır */
+    box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.1); /* Etrafına hafif kırmızı parlama ekler */
+}
+
+.password-section { 
+    background: #f8f9fa; 
+    padding: 25px; /* İç boşluk verir */
+    border-radius: 10px; /* Köşeleri yuvarlatır */
+    margin-top: 10px; /* Üstten boşluk bırakır */
+    border: 1px dashed #dee2e6; /* Kesikli kenarlık ekler */
+}
+
+.save-section { 
+    margin-top: 30px; /* Üstten 30px boşluk bırakır */
+    padding-top: 20px; /* Üst iç boşluk verir */
+    border-top: 1px solid #eee; /* Üste ayırıcı çizgi çeker */
+}
+
+.confirm-password-input { 
+    background: #fff5f5; 
+    border-color: #ffc9c9; /* Kenarlığı açık kırmızı yapar */
+}
+
+.confirm-password-input:focus { 
+    border-color: #d90429; /* Odaklanınca kenarlığı koyu kırmızı yapar */
+    background: white; 
+}
+
+.btn-save { 
+    background: #d90429; 
+    color: white; /* Yazı rengini beyaz yapar */
+    border: none; /* Kenarlığı kaldırır */
+    padding: 14px 30px; /* İç boşlukları ayarlar */
+    border-radius: 8px; /* Köşeleri yuvarlatır */
+    font-weight: 600; /* Yazıyı kalınlaştırır */
+    cursor: pointer; /* Üzerine gelince el işareti çıkar */
+    font-size: 1rem; /* Yazı boyutunu ayarlar */
+    transition: 0.3s; /* Geçiş süresini ayarlar */
+    width: 100%; /* Butonu tam genişlik yapar */
+    display: block; /* Blok eleman gibi davranmasını sağlar */
+}
+
+.btn-save:hover { 
+    background: #b00220; /* Üzerine gelince rengi koyulaştırır */
+    transform: translateY(-2px); /* Butonu hafifçe yukarı kaldırır */
+    box-shadow: 0 5px 15px rgba(217, 4, 41, 0.3); /* Altına gölge ekler */
+}
+
+@media (max-width: 768px) {
+    .account-grid { 
+        grid-template-columns: 1fr; /* Mobilde menü ve içeriği tek sütun yapar */
+    }
+    .form-grid { 
+        grid-template-columns: 1fr; /* Mobilde form elemanlarını alt alta dizer */
+    }
+}

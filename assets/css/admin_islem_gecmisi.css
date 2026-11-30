@@ -1,0 +1,145 @@
+/* =========================================================
+   GLOBAL RENK DEĞİŞKENLERİ
+   ========================================================= */
+:root { 
+    --primary-red: #d90429; 
+    --dark-blue: #2b2d42;   
+}
+
+/* =========================================================
+   BODY TEMEL AYARLARI
+   ========================================================= */
+body { 
+    font-family: 'Poppins', sans-serif; /* Genel yazı tipi */
+    background-color: #f3f4f6;          
+    margin: 0;                           /* Tarayıcı varsayılan margin kaldırıldı */
+}
+
+/* =========================================================
+   ANA YAPI (SIDEBAR + İÇERİK)
+   ========================================================= */
+.admin-wrapper { 
+    display: flex;               /* Flexbox ile yan yana sidebar ve içerik */
+    width: 100%;                 /* Yatayda tam genişlik */
+    min-height: 100vh;           /* Yükseklik ekran boyu kadar */
+}
+
+.main-content { 
+    flex: 1;                     /* Kalan alanı kaplar */
+    padding: 30px;               /* İçerik kenar boşluğu */
+}
+
+/* =========================================================
+   BAŞLIK BÖLÜMÜ
+   ========================================================= */
+.header-box { 
+    display: flex;                     /* Flex ile başlık ve buton yatayda */
+    justify-content: space-between;    /* Başlık ve buton arası boşluk */
+    align-items: center;               /* Dikeyde ortalama */
+    margin-bottom: 25px;               /* Alt boşluk */
+}
+
+.header-box h1 { 
+    font-size: 1.8rem;                 /* Başlık boyutu */
+    color: var(--dark-blue);           
+    margin: 0;                          /* Varsayılan margin kaldırıldı */
+}
+
+/* =========================================================
+   TEMİZLE BUTONU
+   ========================================================= */
+.btn-clear { 
+    background: #fff;                  
+    border: 2px solid #cbd5e1;         /* Kenarlık rengi */
+    color: #64748b;                     
+    padding: 10px 20px;                 /* İç boşluk */
+    border-radius: 8px;                 /* Köşeleri yuvarlat */
+    cursor: pointer;                    /* Fare ile üzerine gelince pointer */
+    font-weight: 600;                   /* Kalın yazı */
+    transition: 0.3s;                   /* Hover geçiş efekti */
+}
+
+.btn-clear:hover { 
+    border-color: var(--primary-red);  /* Hoverda kenarlık kırmızı */
+    color: var(--primary-red);         
+}
+
+/* =========================================================
+   ALERT (UYARI) KUTULARI
+   ========================================================= */
+.alert { 
+    padding: 15px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+}
+
+.alert-success { 
+    background: #dcfce7;              
+    color: #166534;                    
+    border: 1px solid #bbf7d0;        /* Başarı kenarlık */
+}
+
+/* =========================================================
+   KART (CARD) YAPISI
+   ========================================================= */
+.card { 
+    background: white;                
+    border-radius: 15px;               /* Kart köşe yuvarlatma */
+    padding: 0;                         /* İç boşluk sıfır (içerik kendi padding ile) */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02); /* Hafif gölge */
+    overflow: hidden;                  /* Taşan içerikleri gizle */
+}
+
+/* =========================================================
+   LOG TABLOSU
+   ========================================================= */
+.log-table { 
+    width: 100%;                       /* Tablo tam genişlik */
+    border-collapse: collapse;         /* Hücre arası boşlukları kaldır */
+}
+
+.log-table th { 
+    background: #f8fafc;               
+    text-align: left;                  /* Başlık yazısı sola hizalı */
+    padding: 18px 25px;                /* Hücre iç boşluk */
+    color: #64748b;                    
+    font-weight: 600;                  /* Kalın yazı */
+    font-size: 0.85rem;                /* Yazı boyutu */
+    text-transform: uppercase;         /* Büyük harf */
+    border-bottom: 1px solid #e2e8f0; /* Alt çizgi */
+}
+
+.log-table td { 
+    padding: 18px 25px;                /* Hücre iç boşluk */
+    border-bottom: 1px solid #f1f5f9; /* Alt çizgi */
+    color: #334155;                    
+    vertical-align: middle;            /* Hücre içeriğini dikey ortala */
+}
+
+.log-table tr:hover { 
+    background-color: #fcfcfc;         
+}
+
+/* =========================================================
+   RENKLİ BADGE SİSTEMİ
+   ========================================================= */
+.badge { 
+    padding: 6px 12px;                  /* İç boşluk */
+    border-radius: 6px;                 /* Köşe yuvarlatma */
+    font-size: 0.75rem; 
+    font-weight: 700; 
+    color: white; 
+    display: inline-block;              /* Satır içi blok */
+    text-transform: capitalize;         /* İlk harf büyük */
+}
+
+/* --- Modül tiplerine göre renkler --- */
+.bg-urun { background: #3182ce; }       
+.bg-kategori { background: #d90429; }   
+.bg-iletisim { background: #166534; }   
+.bg-mesaj { background: #38a169; }      
+.bg-anasayfa { background: #805ad5; }   
+.bg-hakkimizda { background: #ed8936; } 
+.bg-ayarlar { background: #e602a1; }      
+.bg-uye { background: #ecc94b; color: #333 !important; } 
+.bg-varsayilan { background: #718096; } 

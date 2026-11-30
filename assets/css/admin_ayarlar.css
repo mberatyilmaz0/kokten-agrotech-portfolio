@@ -1,0 +1,100 @@
+.main-content { 
+    flex-grow: 1;              /* sidebar yanında kalan alanın tamamını kaplamasını sağlar */
+    padding: 40px 60px;        /* içerik ile kenarlar arasına boşluk verir */
+    background-color: #edf2f4; 
+}
+
+.card { 
+    background: #fff;                         
+    border-radius: 20px;                      /* kart köşelerini yuvarlatır */
+    padding: 35px;                            /* kart iç boşluğu */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+    margin-bottom: 30px;                      /* kartlar arası dikey boşluk */
+}
+
+.form-grid { 
+    display: grid;                            /* grid sistemini aktif eder */
+    grid-template-columns: 1fr 1fr;           /* form elemanlarını 2 sütuna böler */
+    gap: 25px;                                /* sütunlar arası boşluk */
+}
+
+.form-group { 
+    margin-bottom: 20px;      /* form alanları arasına boşluk koyar */
+    display: flex;            /* flexbox yapısını kullanır */
+    flex-direction: column;   /* label ve input'u alt alta dizer */
+}
+
+.form-group label { 
+    font-weight: 600;         
+    margin-bottom: 8px;       /* label ile input arasına boşluk verir */
+    color: #2b2d42;           
+}
+
+.form-group input, 
+.form-group textarea { 
+    padding: 12px;            /* input ve textarea iç boşluğu */
+    border: 1px solid #ddd;   /* açık gri kenarlık */
+    border-radius: 8px;       /* köşeleri yuvarlatır */
+    font-family: inherit;     /* sayfanın genel fontunu kullanır */
+}
+
+.btn-save { 
+    background: #d90429;      
+    color: white;             
+    padding: 15px 40px;       /* buton boyutunu belirler */
+    border: none;             /* kenarlık kaldırılır */
+    border-radius: 50px;      /* tam yuvarlak buton görünümü */
+    cursor: pointer;          /* üzerine gelince el işareti */
+    font-weight: 600;         
+    transition: 0.3s;         /* hover animasyonunu yumuşatır */
+}
+
+.btn-save:hover { 
+    background: #ef233c;      
+    transform: translateY(-2px); /* buton yukarı doğru hafif hareket eder */
+}
+
+.switch { 
+    position: relative;       /* slider konumlandırması için referans */
+    display: inline-block;    /* yan yana kullanılabilir */
+    width: 60px;             
+    height: 34px;             
+}
+
+.switch input { 
+    opacity: 0;               /* gerçek checkbox gizlenir */
+    width: 0; 
+    height: 0; 
+}
+
+.slider { 
+    position: absolute;       /* switch alanını tamamen kaplar */
+    cursor: pointer;          /* tıklanabilir olduğunu gösterir */
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0; 
+    background-color: #ccc;   
+    transition: .4s;          /* açılıp kapanma animasyonu */
+    border-radius: 34px;      /* oval görünüm */
+}
+
+.slider:before { 
+    position: absolute; 
+    content: "";              /* slider topu */
+    height: 26px; 
+    width: 26px; 
+    left: 4px; 
+    bottom: 4px; 
+    background-color: white; 
+    transition: .4s;          /* hareket animasyonu */
+    border-radius: 50%;       /* topu daire yapar */
+}
+
+input:checked + .slider { 
+    background-color: #d90429; 
+}
+
+input:checked + .slider:before { 
+    transform: translateX(26px); /* topu sağa kaydırır */
+}

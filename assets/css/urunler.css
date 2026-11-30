@@ -1,0 +1,227 @@
+/* 🎨 TASARIM PALETİ */
+    :root { /* CSS değişkenlerinin (renk paletinin) tanımlandığı kök alan */
+        --primary-red: #d90429;     
+        --primary-red-light: #ef233c; 
+        --secondary-dark: #2b2d42;  
+        --background-light: #f8f9fa; 
+        --card-bg: #ffffff;         
+        --text-muted: #6c757d;    
+        --border-light: #e0e0e0;   
+    }
+    
+    /* GENEL STİL */
+    main { 
+        background-color: var(--background-light); 
+        padding-bottom: 50px; /* Alt kısımdan boşluk bırak */
+    }
+    
+    /* HERO ALANI (Üst Görsel Bölümü) */
+    .products-hero {
+        height: 400px; /* Alanın yüksekliği */
+        background-attachment: fixed; /* Parallax efekti (sayfa kayarken resim sabit kalır) */
+        background-position: center; /* Resmi ortala */
+        background-size: cover; /* Resmi alanı kaplayacak şekilde boyutlandır */
+        display: flex; align-items: center; justify-content: center; /* İçeriği hem yatay hem dikey ortala */
+        text-align: center; color: #fff; overflow: hidden; /* Metni ortala, beyaz yap, taşanları gizle */
+        position: relative; /* İçerik ve overlay konumlandırması için referans */
+        z-index: 1; /* Menünün altında kalması için katman sırası */
+    }
+    .products-hero::before { /* Resmin üzerindeki karartma katmanı */
+        content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; /* Tüm alanı kapla */
+        background: rgba(0,0,0,0.5); 
+        z-index: 2; /* Hero içeriği ile arka plan arasında kalmalı */
+    }
+    .hero-content { 
+        position: relative; z-index: 3; /* En üstte görünsün */
+        max-width: 800px; padding: 0 20px; /* Genişliği sınırla ve kenar boşluğu ver */
+    }
+    .hero-content h1 { 
+        font-size: 3.8rem; /* Çok büyük başlık boyutu */
+        font-weight: 800; /* Çok kalın yazı */
+        margin-bottom: 10px; /* Alt boşluk */
+    }
+    .hero-content p { 
+        font-size: 1.2rem; /* Açıklama yazı boyutu */
+        opacity: 0.9; /* Hafif şeffaflık */
+    }
+
+    /* FİLTRE MENÜSÜ DÜZELTME */
+        .filter-menu {
+            /* GÖRSEL ÇAKIŞMA DÜZELTME: */
+            margin: -30px auto 30px; /* Hero'nun üzerine bindirmek için negatif üst marj */
+            padding: 15px; /* İç boşluk */
+            background: rgba(255, 255, 255, 0.98); 
+            backdrop-filter: blur(5px); /* Arkadaki içeriği flu yap (Glassmorphism) */
+            -webkit-backdrop-filter: blur(5px); /* Safari desteği için */
+
+            border-radius: 12px; /* Köşeleri yuvarlat */
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* Belirgin gölge efekti */
+            display: inline-flex; /* İçeriğe göre genişle */
+            gap: 15px; /* Butonlar arası boşluk */
+            flex-wrap: wrap; /* Sığmazsa alt satıra geç */
+            justify-content: center; /* Butonları ortala */
+            position: relative; /* Z-index kullanımı için */
+            z-index: 10; /* KESİN ÇÖZÜM: Hero'nun ve kartların her zaman üstünde kalır */
+            /* Yuvarlak hatların dıştaki beyaz kısmını keskinlikten kurtarır */
+            border: 1px solid rgba(224, 224, 224, 0.5); /* İnce, yarı saydam kenarlık */
+        }
+    .filter-btn {
+        background: transparent; /* Arka plan şeffaf */
+        border: none; /* Çerçeve yok */
+        padding: 10px 20px; /* İç boşluklar */
+        border-radius: 50px; /* Tam oval buton */
+        font-weight: 600; /* Kalın yazı */
+        font-size: 1em; /* Yazı boyutu */
+        cursor: pointer; /* İmleci el yap */
+        color: var(--secondary-dark);
+        transition: all 0.3s ease; /* Geçiş efekti */
+        border: 2px solid transparent; /* Varsayılan çerçeve (yer tutucu) */
+    }
+    .filter-btn:hover {
+        color: var(--primary-red); 
+    }
+    .filter-btn.active { /* Seçili buton stili */
+        background: var(--primary-red); 
+        color: white; /* Yazı beyaz */
+        box-shadow: 0 5px 15px rgba(217, 4, 41, 0.3); /* Kırmızı gölge */
+        transform: translateY(-2px); /* Hafif yukarı kalkma */
+    }
+    
+    /* ÜRÜN KARTLARI KONTEYNERİ */
+    .products-container {
+        display: grid; /* Izgara düzeni */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive sütunlar (min 300px) */
+        gap: 30px; /* Kartlar arası boşluk */
+        margin-top: px; /* Üst boşluk */
+        padding-top: 20px; /* Filtre menüsü altından gelen boşluk */
+    }
+    .pro-card {
+        background-color: var(--card-bg); 
+        border-radius: 15px; /* Köşeleri yuvarlat */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Hafif gölge */
+        overflow: hidden; /* Dışa taşan içerikleri gizle */
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animasyon geçişleri */
+        position: relative; /* İçerik konumlandırma için */
+        display: flex; /* Esnek kutu */
+        flex-direction: column; /* İçeriği dikey diz */
+    }
+    .pro-card:hover {
+        transform: translateY(-5px); /* Hoverda yukarı kalk */
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); /* Gölgeyi büyüt */
+    }
+    .pro-img-box {
+        position: relative; /* Resim alanı */
+        overflow: hidden; /* Taşan resmi gizle */
+        height: 220px; /* Sabit yükseklik */
+        background-color: #f0f0f0; 
+    }
+    .pro-img-box img {
+        width: 100%; /* Kutuyu doldur */
+        height: 100%; /* Kutuyu doldur */
+        object-fit: cover; /* Orantılı kırp */
+        transition: transform 0.5s ease; /* Zoom efekti süresi */
+    }
+    .pro-card:hover .pro-img-box img {
+        transform: scale(1.05); /* Hoverda resme zoom yap */
+    }
+    .badge-container {
+        position: absolute; /* Resim üzerinde bağımsız konum */
+        top: 15px; left: 15px; z-index: 5; /* Sol üst köşe, en üstte */
+        display: flex; gap: 8px; /* Rozetler arası boşluk */
+    }
+    .badge {
+        font-size: 0.8em; /* Küçük yazı */
+        font-weight: 700; /* Kalın yazı */
+        padding: 5px 10px; /* İç boşluk */
+        border-radius: 5px; /* Hafif yuvarlak köşe */
+        text-transform: uppercase; /* Büyük harf */
+    }
+    .badge-primary { background-color: var(--primary-red); color: white; } 
+    .badge-dark { background-color: var(--secondary-dark); color: white; } 
+
+    .pro-details { 
+        padding: 25px; /* İç boşluk */
+        display: flex; flex-direction: column; /* Dikey dizilim */
+        flex-grow: 1; /* Kart yüksekliğini doldur */
+    }
+    .pro-cat { 
+        font-size: 0.9em; font-weight: 600; 
+        color: var(--primary-red); 
+        margin-bottom: 5px; /* Alt boşluk */
+    }
+    .pro-title { 
+        font-size: 1.4rem; font-weight: 700; 
+        color: var(--secondary-dark);
+        margin: 0 0 15px; /* Alt boşluk */
+    }
+    
+    /* ÖZELLİK GRİDİ (Kart içindeki teknik detaylar) */
+    .spec-grid {
+        display: grid; /* Izgara düzeni */
+        grid-template-columns: 1fr 1fr; /* İki sütun */
+        gap: 15px 10px; /* Dikey ve yatay boşluklar */
+        padding: 15px 0; /* Üst alt dolgu */
+        border-top: 1px dashed var(--border-light); /* Üst kesikli çizgi */
+        border-bottom: 1px dashed var(--border-light); /* Alt kesikli çizgi */
+        margin-bottom: 20px; /* Alt boşluk */
+    }
+    .spec-item { font-size: 0.9em; } /* Özellik metin boyutu */
+    .spec-item .label { 
+        display: block; color: var(--text-muted); /* Gri etiket rengi */
+        font-weight: 500; margin-bottom: 3px; /* Alt boşluk */
+    }
+    .spec-item strong { 
+        display: flex; align-items: center; gap: 8px; /* İkon ve metin hizalama */
+        color: var(--secondary-dark); font-weight: 600; 
+    }
+    .spec-item strong i { 
+        color: var(--primary-red); font-size: 1em; 
+    }
+
+    /* İNCELE BUTONU */
+    .btn-card {
+        background: linear-gradient(90deg, var(--primary-red), var(--primary-red-light)); /* Kırmızı gradyan */
+        color: white; 
+        padding: 12px 25px; /* İç boşluk */
+        border-radius: 50px; /* Tam oval buton */
+        font-weight: 600; /* Kalın yazı */
+        display: inline-flex; align-items: center; justify-content: center; /* İçeriği ortala */
+        gap: 10px; /* İkon ve yazı arası */
+        margin-top: auto; /* Butonu en alta it */
+        transition: all 0.3s ease; /* Geçiş efekti */
+        box-shadow: 0 8px 15px rgba(217, 4, 41, 0.3); /* Kırmızı gölge */
+    }
+    .btn-card:hover {
+        transform: translateY(-3px); /* Hoverda yukarı kalk */
+        box-shadow: 0 10px 20px rgba(217, 4, 41, 0.4); /* Gölgeyi büyüt */
+    }
+    
+    /* CTA (Eylem Çağrısı) ALANI - Sayfa Sonu */
+    .bottom-cta {
+        margin-top: 50px; /* Üst boşluk */
+        background-color: var(--secondary-dark); 
+        color: white;
+        padding: 60px 0; /* Geniş iç boşluk */
+        text-align: center; /* Ortala */
+    }
+    .bottom-cta h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; } /* Büyük başlık */
+    .bottom-cta p { font-size: 1.1rem; opacity: 0.8; margin-bottom: 30px; } /* Açıklama metni */
+    .btn-white {
+        background-color: white; 
+        color: var(--secondary-dark); 
+        padding: 15px 35px; /* İç boşluk */
+        border-radius: 50px; /* Oval kenar */
+        font-weight: 700; /* Kalın yazı */
+        transition: all 0.3s ease; /* Geçiş efekti */
+    }
+    .btn-white:hover {
+        background-color: #eee; /* Hoverda hafif gri */
+        transform: scale(1.05); /* Biraz büyü */
+    }
+
+    /* MOBİL UYUMLULUK (Responsive) */
+    @media (max-width: 768px) {
+        .products-hero { height: 300px; } /* Hero yüksekliğini azalt */
+        .filter-menu { margin-top: -30px; padding: 10px; gap: 10px; } /* Menü boşluklarını ayarla */
+        .products-container { padding-top: 10px; } /* Konteyner boşluğunu azalt */
+    }

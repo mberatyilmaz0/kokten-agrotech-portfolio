@@ -1,0 +1,113 @@
+:root { 
+    --primary-red: #d90429; 
+    --dark: #2b2d42;       
+    --bg: #edf2f4;         
+}
+
+body { 
+    font-family: 'Poppins', sans-serif; /* Tüm sayfada kullanılacak yazı tipi ailesi */
+    background: var(--bg);              
+    margin: 0;                          /* Tarayıcının varsayılan kenar boşluklarını sıfırla */
+    display: flex;                      /* Sidebar ve içeriği yan yana dizmek için esnek kutu yapısı */
+}
+
+.main-content { 
+    flex-grow: 1;  /* Sidebar'dan kalan tüm boş alanı kapla */
+    padding: 40px; /* İçerik ile kenarlar arasında 40px boşluk bırak */
+}
+
+.card { 
+    background: #fff; 
+    padding: 25px;    /* Kart içindeki içerik ile kenarlar arasına boşluk koy */
+    border-radius: 15px; /* Kartın köşelerini 15px yuvarlat */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Karta hafif bir gölge/derinlik ver */
+}
+
+.uye-table { 
+    width: 100%; /* Tablo genişliğini kapsayıcının %100'ü yap */
+    border-collapse: collapse; /* Hücre kenarlıklarını birleştir (çift çizgi olmasın) */
+}
+
+.uye-table th, .uye-table td { 
+    padding: 15px; /* Hücre içindeki metin ile kenar arasına boşluk ver */
+    text-align: left; /* Metinleri sola hizala */
+    border-bottom: 1px solid #eee; /* Satırların altına ince gri çizgi çek */
+}
+
+.uye-table th { 
+    background: var(--dark); 
+    color: white; /* Başlık yazı rengini beyaz yap */
+    font-size: 0.85rem; /* Yazı boyutunu biraz küçült */
+    text-transform: uppercase; /* Harflerin hepsini büyük yap */
+}
+
+.action-btn { 
+    text-decoration: none; /* Link altındaki çizgiyi kaldır */
+    font-weight: 600; /* Yazıyı kalınlaştır */
+    font-size: 1rem; /* Yazı boyutunu ayarla */
+    color: var(--primary-red); /* Rengi ana kırmızı yap */
+    transition: 0.3s; /* Efektlerin 0.3 saniyede gerçekleşmesini sağla */
+}
+
+.action-btn:hover { 
+    transform: scale(1.2); /* Üzerine gelince butonu %20 büyüt */
+    display: inline-block; /* Transform özelliğinin çalışması için blok yap */
+}
+
+/* Arama Kutusu Stilleri */
+.search-box-wrapper {
+    margin-bottom: 25px; /* Altındaki elemanla arasına 25px boşluk koy */
+    background: #fff; 
+    padding: 20px; /* İç boşluk ver */
+    border-radius: 12px; /* Köşeleri yuvarlat */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Hafif gölge ekle */
+}
+
+.search-input-group {
+    display: flex; /* Input ve butonu yan yana getir */
+    gap: 10px; /* Elemanlar arasına 10px boşluk bırak */
+    align-items: center; /* Dikey eksende ortala */
+}
+
+.search-input-group input {
+    flex: 1; /* Input alanının kalan tüm genişliği kaplamasını sağla */
+    padding: 12px 15px; /* Yazı ile kenarlık arasına boşluk ver */
+    border: 1px solid #ddd; /* İnce gri bir kenarlık ekle */
+    border-radius: 8px; /* Köşeleri hafifçe yuvarlat */
+    outline: none; /* Tıklayınca çıkan varsayılan mavi çizgiyi kaldır */
+    font-size: 0.95rem; /* Yazı boyutunu ayarla */
+    transition: 0.3s; /* Geçiş efektleri için süre tanı */
+}
+
+.search-input-group input:focus {
+    border-color: #d90429; 
+}
+
+.btn-search {
+    background: #2b2d42; 
+    color: white; 
+    border: none; /* Kenarlık çizgisini kaldır */
+    padding: 12px 25px; /* Butonun iç boşluklarını ayarla */
+    border-radius: 8px; /* Köşeleri yuvarlat */
+    cursor: pointer; /* Üzerine gelince fare imlecini el işareti yap */
+    font-weight: 600; /* Yazıyı kalınlaştır */
+    transition: 0.3s; /* Hover efekti için geçiş süresi */
+}
+
+.btn-search:hover {
+    background: #d90429; 
+}
+
+.btn-reset-search {
+    background: #f1f3f5; 
+    color: #495057; 
+    text-decoration: none; /* Alt çizgiyi kaldır */
+    padding: 12px 20px; /* İç boşlukları ayarla */
+    border-radius: 8px; /* Köşeleri yuvarlat */
+    font-weight: 500; 
+    transition: 0.3s; /* Geçiş süresi ekle */
+}
+
+.btn-reset-search:hover {
+    background: #dee2e6; 
+}

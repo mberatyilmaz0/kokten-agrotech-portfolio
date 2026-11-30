@@ -1,0 +1,177 @@
+/* =========================================================
+   GLOBAL DEĞİŞKENLER
+   ========================================================= */
+:root {
+    --primary-color: #d90429;          
+    --secondary-color: #2b2d42;       
+    --light-gray: #edf2f4;             
+    --font-family: 'Roboto', sans-serif; 
+}
+
+/* =========================================================
+   GENEL SIFIRLAMA
+   ========================================================= */
+* {
+    box-sizing: border-box; /* Padding ve border dahil genişlik/ yükseklik hesapla */
+    margin: 0;              /* Tüm elementlerde varsayılan margin kaldır */
+    padding: 0;             /* Tüm elementlerde varsayılan padding kaldır */
+}
+
+/* =========================================================
+   BODY AYARLARI
+   ========================================================= */
+body {
+    font-family: var(--font-family);   /* Yazı tipi */
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #121212 100%); 
+    display: grid;                     /* Ortalamak için grid kullanımı */
+    place-items: center;               /* Yatay ve dikey ortalama */
+    min-height: 100vh;                 /* Tam ekran yüksekliği */
+    overflow: hidden;                  /* Scroll bar gizle */
+}
+
+/* =========================================================
+   LOGO KONUMU
+   ========================================================= */
+.logo{
+    position: absolute; /* Sabit pozisyon */
+    top: 130px;         /* Üstten boşluk */
+}
+
+/* =========================================================
+   GİRİŞ FORMU KONTEYNERİ
+   ========================================================= */
+.login-container {
+    width: 100%; 
+    max-width: 420px;                     /* Maksimum genişlik */
+    padding: 40px;                        /* İç boşluk */
+    background-color: #1e1e1e;            
+    border-radius: 10px;                  /* Yuvarlatılmış köşeler */
+    border-top: 5px solid var(--primary-color); /* Üst border renkli */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); /* Gölge efekti */
+    transform: scale(0.95);               /* Başlangıç küçültme (animasyon) */
+    opacity: 0;                            /* Başlangıç opaklık */
+    animation: fadeIn 0.5s ease forwards; /* Fade in animasyonu */
+    position: absolute;                    /* Konumlandırma */
+}
+
+/* =========================================================
+   ANİMASYON KEYFRAMES
+   ========================================================= */
+@keyframes fadeIn {
+    to {
+        transform: scale(1);  /* Normal boyut */
+        opacity: 1;           /* Tam görünür */
+    }
+}
+
+/* =========================================================
+   FORM BAŞLIKLARI
+   ========================================================= */
+.login-form h2 {
+    text-align: center;
+    color: var(--light-gray);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.login-form p {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+/* =========================================================
+   HATA MESAJI STİLİ
+   ========================================================= */
+.error-message {
+    background-color: rgba(217, 4, 41, 0.15);
+    border: 1px solid var(--primary-color);  /* Kırmızı border */
+    color: var(--light-gray);              
+    padding: 12px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   INPUT GRUP STİLİ (ikon + input)
+   ========================================================= */
+.input-group {
+    position: relative;  /* Icon için pozisyon */
+    margin-bottom: 20px; /* Alt boşluk */
+}
+
+.input-group i {
+    position: absolute;  /* İkon pozisyonu input içinde */
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%); /* Dikey ortalama */
+    color: #555;
+    transition: color 0.3s ease; /* Focus rengi geçişi */
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 14px 14px 45px; /* Sol padding ikon için */
+    font-size: 1rem;
+    color: var(--light-gray);
+    background-color: #2a2a2a;
+    border: 1px solid #333;
+    border-radius: 5px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Focus animasyonları */
+}
+
+.input-group input:focus {
+    outline: none; /* Outline kaldır */
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(217, 4, 41, 0.3); /* Gölge efekti */
+}
+
+.input-group input:focus + i {
+    color: var(--primary-color); 
+}
+
+/* =========================================================
+   GİRİŞ BUTONU
+   ========================================================= */
+.btn-login {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--white-color); /* Burada var(--white-color) tanımlı değil, default olarak beyaz düşünülebilir */
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-login:hover {
+    background-color: #a4001d; 
+    transform: scale(1.02);     /* Hafif büyüme efekti */
+}
+
+.btn-login:active {
+    transform: scale(0.98);     /* Butona tıklayınca küçülme */
+}
+
+/* =========================================================
+   SITEYE GERİ DÖN LINKİ
+   ========================================================= */
+.back-to-site {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.back-to-site a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease; /* Hover rengi geçişi */
+}
+
+.back-to-site a:hover {
+    color: var(--light-gray); 
+}

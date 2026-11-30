@@ -1,0 +1,159 @@
+
+
+:root {
+    /* Ana renkler */
+    --primary-red: #d90429;                 
+    --primary-red-light: #ef233c;           
+    --secondary-dark: #2b2d42;              
+    --background-light: #edf2f4;            
+
+    /* Kart ve sınır renkleri */
+    --card-bg: #ffffff;                     
+    --border-light: #e0e0e0;               
+
+    /* Durum renkleri */
+    --danger-color: #dc3545;              
+    --success-color: #28a745;               
+
+    /* Yardımcı metin rengi */
+    --text-muted: #6c757d; 
+}
+
+/* Genel sayfa ayarları */
+body {
+    font-family: 'Poppins', sans-serif;     /* Varsayılan yazı tipi */
+    background-color: var(--background-light);
+    color: var(--secondary-dark);           
+    display: flex;                          /* Yan yana yerleşim */
+    min-height: 100vh;                      /* Tam ekran yüksekliği */
+    margin: 0;                              /* Varsayılan boşlukları kaldır */
+}
+
+/* Admin panel ana kapsayıcı */
+.admin-wrapper {
+    display: flex;                          /* Sidebar + içerik yan yana */
+    width: 100%;
+}
+
+/* Ana içerik alanı */
+.main-content {
+    flex-grow: 1;                           /* Kalan tüm alanı kapla */
+    padding: 40px 60px;                    /* İç boşluklar */
+}
+
+/* Kart yapısı (form, içerik kutuları) */
+.card {
+    background-color: var(--card-bg);      
+    border-radius: 20px;                   /* Yuvarlatılmış köşeler */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08); /* Yumuşak gölge */
+    padding: 35px 40px;                    /* Kart iç boşluğu */
+    margin-bottom: 45px;                   /* Kartlar arası boşluk */
+}
+
+/* Başarı ve hata mesajlarının ortak stili */
+.mesaj,
+.hata {
+    padding: 15px;                         /* İç boşluk */
+    border-radius: 10px;                   /* Köşe yuvarlama */
+    font-weight: 600;                      /* Kalın yazı */
+    margin-bottom: 20px;                   /* Alt boşluk */
+    display: flex;                         /* İkon + yazı yan yana */
+    align-items: center;                   /* Dikey ortalama */
+    gap: 10px;                             /* İkon ile yazı arası boşluk */
+}
+
+/* Başarılı işlem mesajı */
+.mesaj {
+    background-color: #d4edda;             
+    color: var(--success-color);           
+    border: 1px solid #c3e6cb;             /* Yeşil tonlu kenarlık */
+}
+
+/* Hata mesajı */
+.hata {
+    background-color: #f8d7da;            
+    color: var(--danger-color);            
+    border: 1px solid #f5c6cb;             /* Kırmızı tonlu kenarlık */
+}
+
+/* Sayfa ve kart başlıkları */
+h1,
+h2 {
+    font-family: 'Montserrat', sans-serif; /* Başlık fontu */
+    font-weight: 700;                      /* Kalın yazı */
+    color: var(--secondary-dark);          /* Başlık rengi */
+    border-bottom: 2px solid var(--border-light); /* Alt çizgi */
+    padding-bottom: 10px;                  /* Alt boşluk */
+    margin-bottom: 25px;                   /* Alt marjin */
+    display: flex;                         /* İkon + başlık */
+    align-items: center;                   /* Dikey ortalama */
+    gap: 10px;                             /* İkon boşluğu */
+}
+
+/* Form alanı grupları */
+.form-group {
+    margin-bottom: 20px;                   /* Alanlar arası boşluk */
+    display: flex;                         /* Dikey hizalama */
+    flex-direction: column;
+}
+
+/* Form etiketleri */
+.form-group label {
+    margin-bottom: 8px;                    /* Label ile input arası boşluk */
+    font-weight: 600;                     /* Kalın yazı */
+    color: var(--secondary-dark);          /* Metin rengi */
+}
+
+/* Textarea alanları */
+.form-group textarea {
+    padding: 12px 15px;                    /* İç boşluk */
+    border: 1px solid var(--border-light); /* Kenarlık */
+    border-radius: 8px;                    /* Köşe yuvarlama */
+    transition: all 0.3s;                  /* Yumuşak geçiş */
+    width: 100%;                           /* Tam genişlik */
+    box-sizing: border-box;                /* Padding genişliğe dahil */
+    min-height: 150px;                     /* Minimum yükseklik */
+    resize: vertical;                      /* Sadece dikey büyütme */
+    font-family: inherit;                  /* Body fontunu kullan */
+}
+
+/* Textarea odaklanınca */
+.form-group textarea:focus {
+    border-color: var(--primary-red);      /* Kırmızı kenarlık */
+    outline: none;                         /* Varsayılan outline kaldır */
+    box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.1); /* Odak efekti */
+}
+
+/* İki kolonlu form yapısı */
+.form-grid {
+    display: grid;                         /* Grid sistem */
+    grid-template-columns: 1fr 1fr;        /* 2 eşit kolon */
+    gap: 30px;                             /* Kolonlar arası boşluk */
+}
+
+/* Kaydet butonu */
+.btn-submit {
+    background: linear-gradient(90deg, var(--primary-red), var(--primary-red-light)); 
+    color: white;                         
+    padding: 15px 30px;                    /* İç boşluk */
+    border: none;                          /* Kenarlık yok */
+    border-radius: 50px;                   /* Tam yuvarlak buton */
+    cursor: pointer;                      /* El imleci */
+    transition: 0.3s;                      /* Hover animasyonu */
+    font-weight: 600;                     
+    font-size: 1.1em;                     
+    box-shadow: 0 8px 20px rgba(217, 4, 41, 0.3); /* Gölge */
+}
+
+/* Buton hover efekti */
+.btn-submit:hover {
+    transform: translateY(-2px);           /* Hafif yukarı çıkma */
+    box-shadow: 0 10px 25px rgba(217, 4, 41, 0.4); /* Daha güçlü gölge */
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;        /* Mobilde tek kolon */
+    }
+}

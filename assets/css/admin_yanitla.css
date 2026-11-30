@@ -1,0 +1,189 @@
+/*
+ * =========================================================
+ * ADMİN PANELİ - YANITLA SAYFASI CSS DOSYASI
+ * =========================================================
+ * Bu dosya, adminin gelen mesajlara veya tekliflere yanıt verdiği
+ * sayfanın (yanitla.php) görsel tasarımını belirler.
+ */
+
+/* --- TEMA RENKLERİ VE DEĞİŞKENLER --- */
+:root { 
+    --primary: #d90429;       
+    --primary-hover: #b0021b; 
+    --secondary: #2b2d42;     
+    --bg: #f3f4f6;            
+    --text: #1f2937;          
+    --card-bg: #ffffff;       
+}
+
+/* --- SAYFA GENEL AYARLARI --- */
+body { 
+    margin: 0; 
+    padding: 0; 
+    background-color: var(--bg); 
+    font-family: 'Poppins', sans-serif; /* Okunaklı modern font */
+    color: var(--text); 
+}
+
+/* --- DÜZEN (LAYOUT) --- */
+/* Sidebar ve içeriği kapsayan ana taşıyıcı */
+.admin-wrapper { 
+    display: flex; /* Esnek kutu yapısı */
+    min-height: 100vh; /* Ekranın tamamını kapla */
+}
+
+/* Sağ taraftaki ana içerik alanı */
+.main-content { 
+    flex: 1; /* Kalan tüm boşluğu doldur */
+    padding: 30px; /* İçerik kenar boşluğu */
+}
+
+/* --- BAŞLIK ALANI --- */
+.page-header { 
+    display: flex; 
+    justify-content: space-between; /* Öğeleri iki uca yasla */
+    align-items: center; 
+    margin-bottom: 25px; 
+}
+
+/* Geri Dön Butonu */
+.btn-back { 
+    display: inline-flex; /* Kutunun satır içinde (yan yana) kalmasını sağlarken, içindeki öğeler için esnek hizalamayı (flex) açar */
+    align-items: center; 
+    gap: 8px; /* İkon ile yazı arası boşluk */
+    text-decoration: none; 
+    color: #6b7280; 
+    font-weight: 500; 
+    transition: 0.2s; /* Yumuşak geçiş efekti */
+    background: white; 
+    padding: 10px 15px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Hafif gölge */
+}
+
+/* --- IZGARA YAPISI (GRID) --- */
+/* Sayfayı iki sütuna böler: Sol (Bilgi) ve Sağ (Form) */
+.grid-container { 
+    display: grid; 
+    grid-template-columns: 1fr 2fr; /* Sol 1 birim, Sağ 2 birim genişlikte */
+    gap: 30px; /* Sütunlar arası boşluk */
+}
+
+/* --- KART BİLEŞENİ (BEYAZ KUTULAR) --- */
+.card { 
+    background: var(--card-bg); 
+    border-radius: 16px; 
+    padding: 30px; 
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); /* Derinlik hissi veren gölge */
+    border: 1px solid #e5e7eb; 
+}
+
+.card-title { 
+    margin: 0 0 20px 0; 
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    color: var(--secondary); 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    padding-bottom: 15px; 
+    border-bottom: 1px solid #f3f4f6; /* Altına ince çizgi çek */
+}
+
+/* --- BİLGİ GÖSTERİM ALANLARI (SOL TARAFTAKİ DETAYLAR) --- */
+.info-item { 
+    margin-bottom: 18px; /* Her bilgi grubu arası boşluk */
+}
+
+.info-label { 
+    font-size: 0.75rem; 
+    color: #9ca3af; /* Soluk gri renk */
+    font-weight: 600; 
+    text-transform: uppercase; /* Harfleri büyüt */
+    letter-spacing: 0.5px; /* Harf aralığını aç */
+    margin-bottom: 4px; 
+}
+
+.info-value { 
+    font-size: 0.95rem; 
+    color: #111827; /* Koyu okunabilir renk */
+    font-weight: 500; 
+}
+
+/* Müşteri mesajının gösterildiği özel kutu */
+.message-box { 
+    background: #f8fafc; 
+    border-left: 4px solid var(--primary); /* Sol tarafta kırmızı çizgi */
+    padding: 15px; 
+    border-radius: 6px; 
+    font-size: 0.9rem; 
+    color: #4b5563; 
+    line-height: 1.6; /* Satır aralığı */
+    font-style: italic; 
+    margin-top: 5px; 
+}
+
+/* --- FORM ELEMANLARI (SAĞ TARAFTAKİ YANIT ALANI) --- */
+.form-group { 
+    margin-bottom: 20px; 
+}
+
+.form-label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 500; 
+    color: #374151; 
+    font-size: 0.9rem; 
+}
+
+/* Input ve Textarea stilleri */
+.form-control { 
+    width: 100%; 
+    padding: 12px 15px; 
+    border: 1px solid #e5e7eb; 
+    border-radius: 8px; 
+    font-family: 'Poppins', sans-serif; 
+    font-size: 0.95rem; 
+    color: #1f2937; 
+    background: #fff; 
+    transition: all 0.2s; 
+    box-sizing: border-box; /* Padding genişliğe dahil olsun */
+}
+
+/* Gönder Butonu */
+.btn-submit { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 14px 25px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-size: 1rem; 
+    font-weight: 600; 
+    width: 100%; /* Butonu tam genişlik yap */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 10px; 
+    transition: all 0.2s; 
+    box-shadow: 0 4px 6px rgba(217, 4, 41, 0.2); /* Kırmızı gölge */
+}
+
+/* Buton Hover Efekti */
+.btn-submit:hover { 
+    background: var(--primary-hover); 
+    transform: translateY(-2px); /* Hafif yukarı kalkma */
+}
+
+/* Buton Pasif Durumu (Form gönderilirken) */
+.btn-submit:disabled { 
+    background: #ccc; 
+    cursor: not-allowed; 
+}
+
+/* --- MOBİL UYUMLULUK (RESPONSIVE) --- */
+@media(max-width: 900px) { 
+    .grid-container { 
+        grid-template-columns: 1fr; /* Mobilde sütunları alt alta al */
+    } 
+}

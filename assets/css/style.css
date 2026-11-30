@@ -1,0 +1,307 @@
+:root { /* CSS değişkenlerinin (renkler, fontlar, ölçüler) tanımlandığı kök alan */
+    --primary-color: #d90429; 
+    --secondary-color: #2b2d42; 
+    --light-gray: #edf2f4; 
+    --text-color: #333; 
+    --white-color: #ffffff; 
+    --container-width: 1140px; 
+    --font-family: 'Roboto', sans-serif; 
+}
+
+* { /* Sayfadaki tüm elementleri seçer */
+    box-sizing: border-box; /* Padding ve border değerlerini genişliğe dahil eder */
+    margin: 0; /* Varsayılan dış boşlukları sıfırlar */
+    padding: 0; /* Varsayılan iç boşlukları sıfırlar */
+}
+
+body { /* Sayfanın gövde stil ayarları */
+    font-family: var(--font-family); /* Yazı tipini değişkenden alır */
+    line-height: 1.6; /* Satır yüksekliğini ayarlar (okunabilirlik için) */
+    background-color: var(--white-color); 
+    color: var(--text-color); 
+}
+
+h1, h2, h3, h4, h5, h6 { /* Tüm başlık etiketleri için ortak ayarlar */
+    margin-top: 0; /* Üst boşluğu sıfırlar */
+    margin-bottom: 20px; /* Altına 20px boşluk bırakır */
+    line-height: 1.4; /* Başlıkların satır yüksekliğini biraz daraltır */
+}
+
+.container { /* İçeriği ortalayan ana kapsayıcı sınıf */
+    max-width: var(--container-width); /* Genişliği 1140px ile sınırlar */
+    margin: 0 auto; /* Bloğu yatayda ortalar */
+    padding: 0 20px; /* Yanlardan 20px iç boşluk verir (mobilde yapışmasın diye) */
+}
+
+.section-title { /* Bölüm başlıkları için stil */
+    text-align: center; /* Metni ortalar */
+    font-size: 2.5rem; /* Yazı boyutunu büyütür */
+    margin-top: 50px; /* Üstten 50px boşluk */
+    margin-bottom: 50px; /* Alttan 50px boşluk */
+    color: var(--secondary-color); 
+}
+
+.btn { /* Genel buton stili */
+    display: inline-block; /* Satır içi blok davranışı gösterir */
+    padding: 12px 28px; /* İç boşluklar (Üst-Alt: 12px, Sağ-Sol: 28px) */
+    text-decoration: none; /* Link altı çizgisini kaldırır */
+    border-radius: 5px; /* Köşeleri hafifçe yuvarlatır */
+    font-weight: bold; /* Yazıyı kalınlaştırır */
+    transition: all 0.3s ease; /* Tüm değişimlere 0.3s geçiş efekti verir */
+}
+
+.btn-primary { /* Ana aksiyon butonu stili */
+    background-color: var(--primary-color); /* Arka planı ana renk (kırmızı) yapar */
+    color: var(--white-color); 
+}
+
+.btn-primary:hover { /* Ana butonun üzerine gelindiğinde */
+    background-color: #a4001d;
+}
+
+.btn-secondary { /* İkincil aksiyon butonu stili */
+    background-color: var(--secondary-color); 
+    color: var(--white-color); 
+}
+
+.btn-secondary:hover { /* İkincil butonun üzerine gelindiğinde */
+    background-color: #1a1b28; 
+}
+
+.main-header { /* Üst menü (header) alanı */
+    background-color: var(--white-color); 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Altına hafif bir gölge ekler */
+    padding: 15px 0; /* Üst ve alttan 15px boşluk verir */
+    position: sticky; /* Kaydırma sırasında yapışkan olmasını sağlar */
+    top: 0; /* Sayfanın en tepesine yapışır */
+    z-index: 1000; /* Diğer elementlerin üzerinde durmasını sağlar */
+}
+
+.main-header .container { /* Header içindeki kapsayıcı */
+    display: flex; /* Esnek kutu modelini açar */
+    justify-content: space-between; /* İçerikleri (logo ve menü) iki uca yaslar */
+    align-items: center; /* İçerikleri dikeyde ortalar */
+}
+
+.logo-container { /* Logo alanı kapsayıcısı */
+    display: flex; /* Esnek kutu modeli */
+    align-items: center; /* İçerikleri dikeyde ortalar */
+    text-decoration: none; /* Link çizgisini kaldırır */
+    color: var(--secondary-color); 
+    font-size: 1.8rem; /* Yazı boyutunu büyütür */
+    font-weight: bold; /* Yazıyı kalınlaştırır */
+}
+
+.logo { /* Logo görseli */
+    height: 50px; /* Yüksekliği 50px yapar */
+    margin-right: 10px; /* Sağ taraftan 10px boşluk bırakır */
+}
+
+.main-nav ul { /* Menü listesi */
+    list-style: none; /* Liste işaretlerini (noktaları) kaldırır */
+    display: flex; /* Elemanları yan yana dizer */
+    margin: 0; /* Dış boşluğu sıfırlar */
+}
+
+.main-nav ul li a { /* Menü linkleri */
+    color: var(--secondary-color); 
+    text-decoration: none; /* Alt çizgiyi kaldırır */
+    padding: 10px 15px; /* Tıklama alanını genişletmek için boşluk verir */
+    font-weight: bold; /* Yazıyı kalınlaştırır */
+    position: relative; /* Alt çizgi animasyonu için referans noktası */
+    display: block; /* Blok element gibi davranmasını sağlar */
+}
+
+.main-nav ul li a::after { /* Linklerin altındaki animasyonlu çizgi */
+    content: ''; /* Boş içerik oluşturur */
+    position: absolute; /* Linke göre konumlandırır */
+    bottom: 0; /* En alta yerleştirir */
+    left: 15px; /* Soldan padding kadar boşluk bırakır */
+    width: 0; /* Başlangıçta genişliği 0'dır (görünmez) */
+    height: 3px; /* Çizgi kalınlığı */
+    background-color: var(--primary-color); 
+    transition: width 0.3s ease; /* Genişlik değişimine animasyon ekler */
+}
+
+.main-nav ul li a:hover::after, /* Linkin üzerine gelindiğinde */
+.main-nav ul li a.active::after { /* Veya aktif link olduğunda */
+    width: calc(100% - 30px); /* Genişliği paddingleri çıkararak %100 yapar */
+}
+
+.header-contact { /* Header'daki iletişim bilgisi alanı */
+    color: var(--primary-color); 
+    font-weight: bold; /* Kalın yazı */
+}
+
+.header-contact i { /* İletişim ikonu */
+    margin-right: 5px; /* İkonun sağına boşluk verir */
+}
+
+.main-footer { /* Alt bilgi (Footer) alanı */
+    background-color: var(--secondary-color); 
+    color: var(--light-gray); 
+    padding-top: 60px; /* Üstten boşluk */
+    padding-bottom: 30px; /* Alttan boşluk */
+}
+
+.footer-grid { /* Footer içindeki ızgara yapısı */
+    display: grid; /* Grid sistemini açar */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Sütunları otomatik sığdırır (en az 200px) */
+    gap: 30px; /* Sütunlar arasına 30px boşluk koyar */
+    margin-bottom: 40px; /* Altına boşluk bırakır */
+    text-align: left; /* Metinleri sola hizalar */
+    align-items: start; /* Öğeleri üstten hizalar */
+}
+
+.footer-section h4 { /* Footer başlıkları */
+    color: var(--white-color); 
+    font-size: 1.2rem; /* Yazı boyutu */
+    margin-bottom: 20px; /* Alt boşluk */
+    position: relative; /* Alt çizgi için referans */
+    padding-bottom: 12px; /* Çizgi ile yazı arası boşluk */
+    text-align: left; /* Sola hizalar */
+    width: -moz-fit-content; /* İçerik kadar genişlik (Mozilla için) */
+    width: fit-content; /* İçerik kadar genişlik */
+    display: block; /* Blok element yapar */
+}
+
+.footer-section h4::after { /* Başlık altındaki dekoratif çizgi */
+    content: ''; /* Boş içerik */
+    position: absolute; /* Mutlak konumlandırma */
+    left: 0; /* Sola yapıştır */
+    bottom: 0; /* Alta yapıştır */
+    width: 100%; /* Başlık genişliği kadar */
+    height: 3px; /* Çizgi kalınlığı */
+    background-color: var(--primary-color); 
+}
+
+.footer-section ul { /* Footer listeleri */
+    list-style: none; /* Madde işaretlerini kaldırır */
+    padding: 0; /* İç boşluğu sıfırlar */
+    margin: 0; /* Dış boşluğu sıfırlar */
+}
+
+.footer-section ul li { /* Liste elemanları */
+    margin-bottom: 10px; /* Altlarına boşluk bırakır */
+}
+
+.footer-section ul li a { /* Footer linkleri */
+    color: var(--light-gray); 
+    text-decoration: none; /* Alt çizgiyi kaldırır */
+    display: block; /* Blok element yapar (tıklama alanı için) */
+    transition: color 0.3s ease; /* Renk değişimine geçiş efekti */
+}
+
+.footer-section ul li a:hover { /* Link üzerine gelindiğinde */
+    color: var(--primary-color); 
+}
+
+.footer-section p { /* Footer paragrafları */
+    margin-bottom: 15px; /* Alt boşluk */
+}
+
+.footer-section p i { /* Paragraf içindeki ikonlar */
+    margin-right: 10px; /* Sağına boşluk */
+    color: var(--primary-color); 
+}
+
+.social a { /* Sosyal medya ikon linkleri */
+    color: var(--light-gray); 
+    font-size: 1.5rem; /* İkon boyutu */
+    margin-right: 15px; /* Sağına boşluk */
+    transition: color 0.3s ease; /* Renk geçiş efekti */
+}
+
+.social a:hover { /* Sosyal medya ikonuna gelindiğinde */
+    color: var(--primary-color); 
+}
+
+.footer-bottom { /* Footer'ın en alt kısmı (Telif hakkı vb.) */
+    text-align: center; /* Ortalar */
+    padding-top: 25px; /* Üstten boşluk */
+    margin-top: 25px; /* Üstteki elemanla arayı açar */
+    border-top: 1px solid #444; /* Üste ince bir çizgi çeker */
+}
+
+.product-grid { /* Ürünlerin listelendiği ızgara */
+    display: grid; /* Grid sistemini açar */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Otomatik sığan sütunlar (min 300px) */
+    gap: 30px; /* Kartlar arası boşluk */
+    margin-bottom: 50px; /* Izgaranın altına boşluk */
+}
+
+.product-card { /* Tekil ürün kartı */
+    background-color: var(--white-color); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+    border-radius: 8px; /* Köşeleri yuvarlatır */
+    overflow: hidden; /* Dışa taşan içerikleri (resim köşeleri) gizler */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hareket ve gölge için geçiş efekti */
+    display: flex; /* Esnek kutu düzeni */
+    flex-direction: column; /* İçeriği dikey dizer */
+}
+
+.product-card:hover { /* Ürün kartının üzerine gelindiğinde */
+    transform: translateY(-10px); /* Kartı 10px yukarı kaldırır */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Gölgeyi belirginleştirir */
+}
+
+.product-card img { /* Ürün resmi */
+    width: 100%; /* Kart genişliğini kaplar */
+    height: 200px; /* Sabit yükseklik */
+    object-fit: cover; /* Resmi orantılı şekilde alana sığdırır (kırpar) */
+}
+
+.product-info { /* Ürün bilgi alanı (başlık, açıklama) */
+    padding: 20px; /* İç boşluk */
+    flex-grow: 1; /* Kartın kalan yüksekliğini doldurur */
+}
+
+.product-info h3 { /* Ürün başlığı */
+    color: var(--primary-color); 
+    margin-bottom: 15px; /* Alt boşluk */
+}
+
+.product-info p { /* Ürün açıklaması */
+    margin-bottom: 20px; /* Alt boşluk */
+    color: #555; 
+}
+
+#page-loader { /* Sayfa yükleme ekranı (Loader) */
+    position: fixed; /* Ekrana sabitler */
+    top: 0; /* En üste yapıştırır */
+    left: 0; /* En sola yapıştırır */
+    width: 100%; /* Ekran genişliğini kaplar */
+    height: 100%; /* Ekran yüksekliğini kaplar */
+    background-color: var(--white-color); 
+    z-index: 99999; /* En üst katmanda durmasını sağlar */
+    display: flex; /* İçeriği ortalamak için flex açar */
+    justify-content: center; /* Yatayda ortalar */
+    align-items: center; /* Dikeyde ortalar */
+    transition: opacity 0.4s ease, visibility 0.4s ease; /* Kaybolma efekti */
+    opacity: 1; /* Tam görünür */
+    visibility: visible; /* Görünür */
+    will-change: opacity; /* Tarayıcıya opaklığın değişeceğini bildirir (performans) */
+}
+
+#page-loader.gizli { /* Loader gizlendiğinde eklenecek sınıf */
+    opacity: 0; /* Tam şeffaf yapar */
+    visibility: hidden; /* Görünmez yapar */
+    pointer-events: none; /* Tıklamaların arkaya geçmesini sağlar */
+}
+
+.loader-logo { /* Yükleme ekranındaki logo */
+    max-width: 100%; /* Taşmayı önler */
+    width: 1000px; /* Genişliği ayarlar */
+    height: auto; /* Yüksekliği orantılı ayarlar */
+    animation: nefesAl 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1); /* Nefes alma animasyonunu uygular */
+    transform: translateZ(0); /* GPU hızlandırmasını tetikler */
+    backface-visibility: hidden; /* Arka yüz görünürlüğünü kapatır (titreşimi önler) */
+    perspective: 1000px; /* 3D perspektif ayarı */
+    will-change: transform, opacity; /* Tarayıcıya değişimleri bildirir */
+}
+
+@keyframes nefesAl { /* Logo için nefes alma (büyüyüp küçülme) animasyonu */
+    0% { transform: scale(0.95) translateZ(0); opacity: 0.9; } /* Başlangıç: Hafif küçük ve şeffaf */
+    50% { transform: scale(1.05) translateZ(0); opacity: 1; } /* Orta: Hafif büyük ve tam opak */
+    100% { transform: scale(0.95) translateZ(0); opacity: 0.9; } /* Bitiş: Tekrar başlangıç haline dön */
+}

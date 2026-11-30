@@ -1,0 +1,288 @@
+/*
+ * =========================================================
+ * YÖNETİCİ PANELİ - ÜRÜN YÖNETİMİ SAYFASI CSS
+ * =========================================================
+ * Bu dosya, admin panelindeki ürün listeleme ve ekleme sayfasının
+ * tüm görsel tasarımını ve düzenini içerir.
+ */
+
+/* --- RENK DEĞİŞKENLERİ VE TEMEL AYARLAR --- */
+:root { 
+    --primary-color: #d90429;   
+    --secondary-color: #2b2d42; 
+    --bg-color: #f3f4f6;       
+    --card-bg: #ffffff;         
+    --text-color: #1f2937;     
+    --border-color: #e5e7eb;   
+}
+
+/* --- GENEL SAYFA YAPISI --- */
+body { 
+    font-family: 'Poppins', sans-serif; /* Yazı tipi ailesi */
+    background-color: var(--bg-color); 
+    color: var(--text-color); 
+    margin: 0; 
+    padding: 0; 
+}
+
+/* Sidebar ve içeriği kapsayan ana düzen */
+.admin-wrapper { 
+    display: flex; /* Sidebar ve içeriği yan yana dizer */
+}
+
+/* Ana içerik alanı (Sidebar'ın sağındaki kısım) */
+.main-content { 
+    flex: 1;            /* Kalan boşluğu kapla */
+    padding: 30px;      /* Kenar boşlukları */
+    margin-left: 0; 
+    transition: margin-left 0.3s; /* Sidebar animasyonu için geçiş efekti */
+}
+
+/* --- BAŞLIK ALANI --- */
+.header-section { 
+    display: flex; 
+    justify-content: space-between; /* Başlığı sola, kullanıcı bilgisini sağa yasla */
+    align-items: center; 
+    margin-bottom: 30px; 
+}
+.header-section h1 { 
+    font-size: 1.8rem; 
+    font-weight: 700; 
+    color: var(--secondary-color); 
+    margin: 0; 
+}
+
+/* --- BİLDİRİM KUTULARI (ALERTS) --- */
+.alert { 
+    padding: 15px 20px; 
+    border-radius: 8px; 
+    margin-bottom: 25px; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    font-weight: 500; 
+}
+.alert-success { background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; } /* Başarılı işlem (Yeşil) */
+.alert-error { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }   /* Hata durumu (Kırmızı) */
+
+/* --- KART BİLEŞENİ (BEYAZ KUTULAR) --- */
+.card { 
+    background: var(--card-bg); 
+    border-radius: 12px; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Derinlik gölgesi */
+    margin-bottom: 30px; 
+    overflow: hidden; 
+    border: 1px solid var(--border-color); 
+}
+.card-header { 
+    background: #f9fafb; /* Başlık kısmı için hafif gri arka plan */
+    padding: 20px 25px; 
+    border-bottom: 1px solid var(--border-color); 
+}
+.card-header h2 { 
+    margin: 0; 
+    font-size: 1.1rem; 
+    color: var(--secondary-color); 
+    font-weight: 600; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; /* İkon ve metin arası boşluk */
+}
+.card-body { 
+    padding: 25px; /* Kart içeriği boşluğu */
+}
+
+/* --- FORM STİLLERİ --- */
+.form-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Responsive sütunlar */
+    gap: 20px; 
+}
+.form-group { 
+    margin-bottom: 20px; 
+}
+.form-group label { 
+    display: block;     /* Etiketi kendi satırına al */
+    margin-bottom: 8px; /* Input ile etiket arası boşluk */
+    font-weight: 500; 
+    color: #374151; 
+    font-size: 0.9rem; 
+}
+/* Input Alanları */
+.form-control { 
+    width: 100%; 
+    padding: 12px 15px; 
+    border: 1px solid #d1d5db; 
+    border-radius: 8px; 
+    font-family: inherit; 
+    font-size: 0.95rem; 
+    transition: all 0.3s; 
+    box-sizing: border-box; /* Padding'i genişliğe dahil et */
+}
+.form-control:focus { 
+    border-color: var(--primary-color); 
+    outline: none; 
+    box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.1); /* Odaklanınca hafif kırmızı halka */
+}
+textarea.form-control { 
+    resize: vertical;   /* Sadece dikey boyutlandırmaya izin ver */
+    min-height: 100px; 
+}
+
+/* --- DOSYA YÜKLEME ALANI (DRAG & DROP) --- */
+.file-upload-box { 
+    background: #f8fafc; 
+    border: 2px dashed #cbd5e1; /* Kesikli çizgili kenarlık */
+    border-radius: 8px; 
+    padding: 20px; 
+    text-align: center; 
+    transition: 0.3s; 
+    position: relative; 
+    cursor: pointer; 
+}
+.file-upload-box:hover { 
+    border-color: var(--primary-color); 
+    background: #fff1f2; /* Hover durumunda açık kırmızı arka plan */
+}
+/* Dosya inputunu görünmez yapıp kutuya yayma */
+.file-upload-box input[type="file"] { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    top: 0; 
+    left: 0; 
+    opacity: 0; /*opaklık(saydamlık)*/
+    cursor: pointer; 
+}
+.file-upload-label { 
+    color: #64748b; 
+    font-weight: 500; 
+    pointer-events: none; /* Tıklamayı inputa geçir */
+}
+.file-upload-label i { 
+    font-size: 1.5rem; 
+    display: block; 
+    margin-bottom: 5px; 
+    color: var(--primary-color); 
+}
+
+/* --- RESİM ÖNİZLEME ALANLARI --- */
+.preview-area { margin-top: 15px; }
+/* Çoklu resim önizleme kutusu */
+.preview-thumb-container { 
+    position: relative; 
+    display: inline-block; 
+    margin-right: 10px; 
+    margin-bottom: 10px; 
+}
+.preview-thumb { 
+    width: 100px; 
+    height: 100px; 
+    object-fit: cover; /* Resmi kutuya sığdır (kırp) */
+    border-radius: 8px; 
+    border: 2px solid #e5e7eb; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+}
+.preview-grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    margin-top: 15px; 
+}
+/* Tekli resim (Ana resim) önizleme */
+.preview-single { margin-top: 15px; }
+.preview-single img { 
+    max-width: 200px; 
+    max-height: 200px; 
+    border-radius: 8px; 
+    border: 2px solid #e5e7eb; 
+}
+
+/* --- BUTONLAR --- */
+.btn-primary { 
+    background-color: var(--primary-color); 
+    color: white; 
+    padding: 12px 25px; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    font-size: 1rem; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+.btn-primary:hover { 
+    background-color: #b90323; 
+    transform: translateY(-2px); /* Hafif yukarı kalkma efekti */
+    box-shadow: 0 4px 12px rgba(217, 4, 41, 0.2); 
+}
+
+/* --- TABLO STİLLERİ --- */
+.table-responsive { overflow-x: auto; /* Mobilde yatay kaydırma */ }
+.urun-tablo { 
+    width: 100%; 
+    border-collapse: collapse; 
+    min-width: 800px; /* Tablonun daralmasını önle */
+}
+.urun-tablo thead tr { background-color: #f9fafb; text-align: left; }
+.urun-tablo th { 
+    padding: 15px 20px; 
+    font-weight: 600; 
+    color: #4b5563; 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+   letter-spacing: 0.5px; /* Harfler arasındaki boşluğu (mesafeyi) 0.5 piksel artırarak metnin daha ferah görünmesini sağlar */
+    border-bottom: 2px solid var(--border-color); 
+}
+.urun-tablo td { 
+    padding: 15px 20px; 
+    border-bottom: 1px solid var(--border-color); 
+    color: #374151; 
+    vertical-align: middle; 
+}
+.urun-tablo tbody tr:hover { background-color: #ffffcd; /* Satır üzerine gelince sarımsı arka plan */ }
+.urun-resim-thumb { 
+    width: 50px; 
+    height: 50px; 
+    object-fit: cover; 
+    border-radius: 8px; 
+    border: 1px solid #e5e7eb; 
+}
+
+/* --- TABLO AKSİYON BUTONLARI --- */
+.action-btns { display: flex; gap: 8px; }
+.btn-action { 
+    padding: 8px 12px; 
+    border-radius: 6px; 
+    text-decoration: none; 
+    font-size: 0.85rem; 
+    font-weight: 500; 
+    transition: 0.2s; /* Değişim efektlerinin (hover vb.) 0.2 saniyede yumuşakça gerçekleşmesini sağlar */
+    display: inline-flex; 
+    align-items: center; 
+    gap: 5px; 
+}
+.btn-edit { background-color: #e0f2fe; color: #0284c7; } /* Düzenle (Mavi) */
+.btn-edit:hover { background-color: #bae6fd; color: #0369a1; }
+.btn-delete { background-color: #fee2e2; color: #dc2626; } /* Sil (Kırmızı) */
+.btn-delete:hover { background-color: #fecaca; color: #b91c1c; }
+
+/* --- SWEETALERT (POPUP) ÖZELLEŞTİRMESİ --- */
+.swal2-popup { border-radius: 20px !important; font-family: 'Poppins', sans-serif !important; }
+.swal2-title { color: #2b2d42 !important; }
+.swal2-confirm { background-color: #d90429 !important; }
+.swal2-cancel { background-color: #4b5563 !important; }
+
+/* --- MOBİL UYUMLULUK (RESPONSIVE) --- */
+@media (max-width: 768px) { 
+    .form-grid { 
+        grid-template-columns: 1fr; /* Mobilde sütunları tek satıra düşür */
+    } 
+    .header-section { 
+        flex-direction: column; /* Başlık ve içeriği alt alta al */
+        align-items: flex-start; 
+        gap: 10px; 
+    } 
+}
